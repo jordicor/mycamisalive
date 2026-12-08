@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mycamisalive"
+version = "0.1.0"
+description = "Your camera already sees your home. Give it a personality."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Jordi Cor"}]
+dependencies = ["opticnerve[vision,mcp,realtime,local-stt,keyring,panel] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+
+[project.optional-dependencies]
+native = ["opticnerve[native] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+chatgpt = ["opticnerve[chatgpt] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+audio-processing = ["opticnerve[audio-processing] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+webrtc = ["opticnerve[webrtc] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+wake = ["opticnerve[wake] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
+
+[project.scripts]
+mycamisalive = "mycamisalive:main"
+
+[project.urls]
+Homepage = "https://github.com/jordicor/mycamisalive"
+Source = "https://github.com/jordicor/mycamisalive"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mycamisalive"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README*", "/LICENSE", "/pyproject.toml", "/Dockerfile", "/compose.yaml"]

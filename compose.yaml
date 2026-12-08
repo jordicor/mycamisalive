@@ -1,0 +1,19 @@
+services:
+  mycamisalive:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 20s
+    environment:
+      OPTICNERVE_HOME: /data
+      # The home panel's address on your network: this computer's LAN IPv4 address (for example 192.168.1.20).
+      OPTICNERVE_PANEL_ADDRESS: ${OPTICNERVE_PANEL_ADDRESS:?Write this computer's LAN address into .env next to compose.yaml, for example OPTICNERVE_PANEL_ADDRESS=192.168.1.20}
+      OPTICNERVE_PANEL_PORT: ${OPTICNERVE_PANEL_PORT:-8470}
+      # Night hours, the diary and the nightly sleep follow this time zone (for example Europe/Madrid).
+      TZ: ${TZ:?Write your time zone into .env next to compose.yaml, for example TZ=Europe/Madrid}
+    volumes:
+      - ./data:/data
+    # The panel answers only on that address of your local network; never forward this port on your router.
+    ports:
+      - "${OPTICNERVE_PANEL_ADDRESS}:${OPTICNERVE_PANEL_PORT:-8470}:${OPTICNERVE_PANEL_PORT:-8470}"

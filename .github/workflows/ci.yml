@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - run: uv sync
+      - run: uv run python -m unittest discover -s tests
+      - run: uv run mycamisalive --version
+      - run: uv run mycamisalive start --help
+  container:
+    runs-on: ubuntu-latest
+    env:
+      TZ: UTC  # compose.yaml requires the home's time zone
+      OPTICNERVE_PANEL_ADDRESS: "127.0.0.1"  # compose.yaml requires the panel bind address; this job only builds and runs --help
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - run: docker compose run --rm mycamisalive --help
