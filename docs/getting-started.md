@@ -87,38 +87,51 @@ and pairing a new device ask for the owner's PIN when one is set (`mycamisalive 
 How the page talks to the engine is in [the panel reference](https://github.com/jordicor/opticnerve/blob/main/docs/panel.md).
 The panel and the games have been tested with simulated devices only so far.
 
-## Optional Gemini 4 Live observations
+## Gemini voice and optional observations
 
-Gemini now defaults to `gemini-4-live` when no model is configured. To explicitly
-select it and enable proactive vision for a C210/C200:
+Gemini uses the configured model or `gemini-4-live` if none is set. Choose one
+of these commands to try a different model for this run.
 
 ```sh
-mycamisalive start --provider gemini --model gemini-4-live --vision on-demand --proactive-vision
+mycamisalive start --provider gemini --model gemini-live-1
+mycamisalive start --provider gemini --model gemini-live-duplex-1
 ```
 
-Leave `OPTICNERVE_REALTIME_THINKING` unset/empty or set it to `minimal`. Deeper
-Gemini 4 thinking is not implemented here and fails before devices open.
-`opticnerve live` accepts the same flags. For a single voice session, use
-`mycamisalive realtime --provider gemini --model gemini-4-live --vision on-demand --proactive-vision`.
+| Model | Conversation | `OPTICNERVE_REALTIME_THINKING` |
+| --- | --- | --- |
+| Gemini 4 Live | Fast turns | Empty or `minimal` |
+| Gemini Live 1 | Turns in more than 70 languages | Empty or `minimal` for fast replies, or `low`, `medium`, `high` |
+| Gemini Live Duplex 1 | Continuous speech, optimized for English | Empty or `medium` (default), `low`, `high` (`minimal` is rejected) |
 
-This uses the same Opticnerve observation loop as Jibwing's Pocket coaching, with
-home conversation instructions and the camera's existing microphone/speaker path.
-Once the usual conversation gate opens, it sends up to one current-camera image
-per second and lets Gemini offer brief, relevant observations. It reuses the body's
-video stream. It does not stream other rooms or places automatically, enable guardian
-mode, launch a game, or change enrollment, memory or owner-PIN permissions.
+For a single session use `mycamisalive realtime` with the same provider and model.
+In `start`, speaking toward the camera or saying the pet's name opens a conversation
+by default. Name detection needs local speech recognition. The home computer still
+controls who can access memories and other cameras. With Duplex, spoken PINs need
+local speech recognition too. Use the local keypad when available to keep the PIN
+out of the room audio.
 
-Say that you want image sharing off to pause observations; enabling it again resumes
-them. Images also pause during tool work, replies to requested pictures, voice
-playback and PIN confirmation. Silence does not close an active observation session;
-say goodbye or stop the command when finished. The existing maximum conversation
-duration and daily-minute budget still apply. Periodic images and extra replies
-increase provider usage. Without this flag, the usual on-demand behavior remains.
-`--mute` and `--discreet` reject this option because it permits unprompted speech.
+Duplex keeps listening during its replies, controls interruptions and rejects
+`--no-barge-in`. The C210/C200 uses the camera speaker. A Pocket 3 in USB webcam
+mode uses its own microphone and a separate Tapo speaker. Windows systems with the
+required RTX hardware and SDK can use `--audio-processing aec-nvidia`. Otherwise
+isolate the microphone from the speaker to avoid echo. Switching models keeps the
+saved audio settings.
 
-Local tests cover the conversation gate, shared frame capture, audio output,
-image-sharing/PIN pauses and daily limits. A real C210/Gemini 4 trial is still pending;
-these checks do not establish response quality, latency or actual provider cost.
+Add `--vision on-demand --proactive-vision` to let Gemini offer observations
+from up to one current-camera image per second during an open conversation.
+This option requires image sharing and is incompatible with `--mute` and
+`--discreet`. It leaves Guardian and other cameras alone. Sharing pauses during
+tool work, replies to requested pictures and PIN prompts. Duplex can keep observing
+while speaking. Turn off image sharing to pause observations. Silence alone does
+not end an active observation session. Session and daily limits still apply.
+Periodic images and extra replies can increase costs.
+
+**Check the camera state before relying on a spoken answer.** In three synthetic
+Duplex camera trials, the model skipped the requested action. The provider accepted
+an initial image, but the trials did not confirm an opening greeting or a requested
+camera result followed by its image. Live 1 and Duplex audio tests used synthetic
+speech. Camera acoustics and physical recording behavior still need device trials.
+The C210 trial with Gemini 4 Live is also pending.
 
 ## Docker Compose
 

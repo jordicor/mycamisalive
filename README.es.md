@@ -2,89 +2,202 @@
 
 **Tu cámara ya ve tu casa. Dale personalidad.**
 
-[Read in English](README.md)
+[Read in English](README.md) · **Español**
 
-Tu cámara motorizada vigila el salón todo el día y no hace nada con lo que ve. MyCamIsAlive le da personalidad: un pequeño personaje que se gira hacia quien lo llama. Conversa, juega, cuida de la casa y llega a conocer a su gente, si esa gente quiere.
+<p align="center">
+  <img src="docs/images/panel-home.jpg" alt="Panel de casa de MyCamIsAlive con vista previa de la habitación, botones de modo Compañía, Guardián y Privacidad, chat por voz o texto y actividad del día" width="860" />
+  <br/>
+  <sub><i>El panel de casa integrado en tu wifi doméstica: vista en directo, modos en un toque, chat por voz y texto, y resumen de hoy (mostrado con una imagen de muestra).</i></sub>
+</p>
 
-MyCamIsAlive es libre y de código abierto, con licencia MIT. Funciona en un ordenador de tu casa con cuentas de IA a tu nombre. Sin suscripción al producto, sin anuncios y sin nube de MyCamIsAlive.
+Tu cámara motorizada pasa el día en una estantería vigilando el salón sin hacer nada con lo que ve. MyCamIsAlive la convierte en una pequeña presencia con carácter propio en casa: se gira hacia quien la llama, conversa en tiempo real, juega con la familia, cuida de la casa y llega a conocer a su gente — solo si esa gente quiere.
 
-> **Demo real próximamente.** El primer vídeo mostrará una cámara real girándose hacia la persona que la llama, respondiendo, jugando y vigilando. No tendrá imágenes generadas, y este espacio seguirá vacío hasta que se grabe.
+MyCamIsAlive es libre y de código abierto, con licencia MIT. Funciona en un ordenador o servidor de tu casa usando tus propias cuentas de IA (o modelos locales, o sin ninguna IA en modo mascota). Sin suscripciones, sin anuncios y sin nube de MyCamIsAlive.
 
-## ¿Te suena?
+> [!NOTE]
+> **Demo real con cámara próximamente.** Las capturas de esta página muestran la interfaz web real del panel de casa con datos de muestra. El primer vídeo mostrará una cámara real girándose hacia la persona que la llama, respondiendo, jugando y vigilando — sin vídeo generado.
 
-- **Llegas a casa y te preguntas qué ha pasado mientras no estabas.** «¿Ha pasado algo hoy?» MyCamIsAlive te cuenta lo que notó: un ruido fuerte por la tarde, la lámpara que se quedó encendida, alguien a la vista a las 15:12. No crea identidades ni recuerdos sobre desconocidos entre visitas.
-- **Los niños quieren jugar y a ti ya no se te ocurre nada.** Al iniciar luz roja, luz verde desde la CLI, la cámara hace de árbitro: se gira, canta las luces y vigila quién se mueve, como en el escondite inglés de toda la vida. También juega a las estatuas.
-- **Una tarde tranquila, un poco de compañía.** Di su nombre desde el sofá y se girará para mirarte. Charlará contigo y recordará lo que decidas contarle. Los recuerdos personales se quedan en tu ordenador y solo se comparten con esa persona y el dueño; los de la casa y la mascota pueden compartirse dentro de su lugar.
+---
 
-## Lo que hace
+## Imagina un día en casa
 
-- **Mira, escucha y habla.** Responde cuando la llamas, busca una cara, orienta la cámara hacia ella y conversa con el proveedor de voz que elijas.
-- **Tiene lenguaje corporal.** Gestos, expresiones, paquetes de personalidad y sonidos procedurales le dan carácter más allá de las palabras.
-- **Cuida de la casa.** Se fija en la luz, el amanecer, los ruidos fuertes o una lámpara encendida, y distingue a su gente de los desconocidos. Es un compañero atento, no un sustituto de una alarma.
-- **Juega.** Comportamientos de mascota y juegos como luz roja, luz verde o las estatuas: pídele jugar, o empieza uno desde el panel de casa.
-- **Se fija mientras conversáis.** La visión proactiva opcional de Gemini 4 Live permite hacer una observación útil sin esperar otra pregunta. Comparte imágenes periódicas solo durante una conversación abierta; puedes desactivar el envío de imágenes. Implementado y probado con dispositivos simulados; falta la prueba real con Gemini 4.
-- **Conoce la casa.** Mantiene un mapa con lugares con nombre, así que «mira la puerta» significa algo. El modo con `--mind chatgpt` guarda una panorámica por defecto; `--no-house-scan` desactiva ese recorrido.
-- **Conoce a su gente, con consentimiento.** Cada persona se registra por sí misma para que MyCamIsAlive la reconozca. Cualquiera puede ver y borrar lo que guarda sobre ella. Cada capacidad se puede desactivar por persona, por lugar o para todos, y lo que se dice en un lugar se queda allí.
-- **Varias cámaras, un lugar.** Las cámaras de un mismo lugar funcionan juntas como una sola mascota.
-- **Un panel de casa para la familia.** Una página en la red de tu casa, para móviles, tabletas y portátiles: qué hace ahora la mascota y su imagen en directo, los modos Compañía, Guardián y Privacidad, una rutina semanal, el día en casa, los juegos, la familia y sus interruptores, y los ajustes. Cada dispositivo se empareja una vez; quien es dueño lo ve todo, y el resto de la familia, lo suyo.
-- **Para quien quiera trastear.** Una CLI y un servidor MCP permiten que tu propio asistente de IA use la cámara como cuerpo.
+<table>
+<tr>
+<td width="33%" valign="top">
+<b>Una tarde tranquila en el sofá</b><br/><br/>
+Di su nombre y se girará para mirarte. Charla con naturalidad, interrúmpela a media frase o pídele que recuerde algo. Los recuerdos personales se quedan en tu ordenador y solo se comparten con esa persona y el dueño.
+</td>
+<td width="33%" valign="top">
+<b>Rato de juego en el salón</b><br/><br/>
+Empieza <i>Luz roja, luz verde</i> o <i>Las estatuas</i> con la voz o desde el panel de casa. La cámara hace de árbitro: se da la vuelta, canta las luces, gira de golpe y pilla a quien siga moviéndose.
+</td>
+<td width="33%" valign="top">
+<b>Al llegar a casa tras todo el día fuera</b><br/><br/>
+Pregunta <i>«¿Ha pasado algo hoy?»</i> y te repasa lo que notó: un ruido fuerte por la tarde, una lámpara encendida, alguien a la vista a las 15:12 — sin crear perfiles de desconocidos entre visitas.
+</td>
+</tr>
+</table>
 
-MyCamIsAlive se instala y se arranca desde la línea de comandos; después, el panel de casa cubre el uso diario. Algunas combinaciones más recientes solo cuentan por ahora con pruebas sin hardware o sondeos breves en el dispositivo. La [documentación](docs/) explica exactamente cómo se validó cada parte.
+---
 
-La observación del hogar se activa por separado con `--mind`. El panel de casa y los juegos solo se han probado por ahora con dispositivos simulados, todavía no con una cámara real.
+## Qué puede hacer
 
-## Tu privacidad
+### Se gira hacia ti y mantiene una conversación de verdad
 
-Las plantillas de caras, los recuerdos y el mapa de la casa se quedan en tu ordenador. Dar prioridad a lo local no significa funcionar sin conexión: los proveedores de voz y de IA que elijas reciben el audio, las imágenes y las instrucciones que necesitan para su trabajo. Las referencias biométricas desconocidas se comparan en local y se descartan, sin relacionar visitas. Las panorámicas (activas por defecto con `--mind chatgpt`) y los clips de sonido opcionales pueden incluir a otras personas; consulta la [guía del hogar](docs/home-guide.es.md).
+Mira hacia la cámara o llámala por su nombre (Mochi por defecto, o el nombre que tú elijas). Busca tu cara, gira hacia ti y habla por el propio altavoz de la cámara con el modelo de voz en tiempo real que elijas: turnos rápidos, más de 70 idiomas con razonamiento opcional o conversación continua dúplex que sigue escuchando mientras habla. Casi 30 gestos de cabeza, emociones y sonidos procedurales le dan lenguaje corporal más allá de las palabras, y las conversaciones largas siguen más allá del límite de sesión de cada proveedor.
 
-## Pruébalo
+Con `--proactive-vision` en los modelos compatibles de Gemini Live, también puede ir mirando la habitación durante una conversación abierta (hasta una imagen por segundo) y hacer un comentario breve cuando cambia algo relevante, pausándose en cuanto desactivas el envío de imágenes.
 
-**Qué necesitas**
+### Juega — incluso sin ninguna IA
 
-- Una TP-Link Tapo C210 o C200, los modelos probados. Otras cámaras ONVIF motorizadas quizá puedan mirar y moverse, pero el soporte varía según el modelo. Hablar a través de la cámara solo funciona con cámaras Tapo.
-- Una cuenta de cámara creada en la app Tapo (Camera Account, en los ajustes avanzados de la cámara). Algunos firmwares también requieren activar Third-Party Compatibility.
-- Un ordenador o servidor doméstico en la red local de la cámara, con Python 3.11+, [uv](https://docs.astral.sh/uv/) y ffmpeg 5.1+. Se incluyen un Dockerfile y un `compose.yaml`.
-- La contraseña de tu cuenta TP-Link, si quieres que MyCamIsAlive hable por la cámara.
-- Para conversar, tu propia cuenta en uno de los proveedores de voz compatibles: ElevenLabs Agents, Gemini, OpenAI o xAI. El reconocimiento de voz también puede funcionar en local, con CPU o con una GPU NVIDIA.
+El modo mascota no necesita ninguna clave de API ni envía nada a la nube. La cámara te saluda cuando entras, se asoma a lo que se mueve, bosteza cuando se aburre y da las buenas noches cuando se apagan las luces, con sonidos procedurales y un balbuceo único para su nombre. Cuando en casa apetezca jugar, lanza **Luz roja, luz verde** (el escondite inglés de toda la vida) o **Las estatuas** desde la CLI, con la voz o desde el panel de casa.
 
-Pagas directamente a tus proveedores. Mantenlo todo en tu red local: nunca expongas a internet las transmisiones de la cámara ni los servicios de MyCamIsAlive.
+<p align="center">
+  <img src="docs/images/panel-play.jpg" alt="Pantalla Jugar de MyCamIsAlive con tarjetas de Luz roja, luz verde y Las estatuas, selector de rondas, opción para los pequeños y elección de cámara" width="660" />
+  <br/>
+  <sub><i>Elige juego, ajusta las rondas, activa el margen extra para los más pequeños y deja que la cámara haga de árbitro.</i></sub>
+</p>
 
-**Instalación**
+### Cuida de la casa
 
-La [guía de primeros pasos](docs/getting-started.md) explica la configuración y el uso de Docker. Para instalar la versión 0.1.0 desde GitHub:
+Activa la observación del modo Guardián (`--mind`) y un modelo de visión revisa la habitación periódicamente: cambios de luz, el amanecer, ruidos fuertes, una lámpara olvidada encendida y si quien entra es alguien de casa o un desconocido. Un barrido panorámico crea un mapa con sitios con nombre, así que *«mira la puerta»* apunta de verdad a la puerta. Si activas las alertas, envía avisos cortos de texto — nunca fotos. Es un compañero atento, no un sustituto de una alarma de seguridad.
+
+<p align="center">
+  <img src="docs/images/panel-today.jpg" alt="Pantalla Hoy de MyCamIsAlive con el resumen de la noche y la línea temporal de eventos en casa" width="660" />
+  <br/>
+  <sub><i>Resumen tranquilo de la noche y diario cronológico de lo que ha pasado hoy en casa.</i></sub>
+</p>
+
+### Un panel de casa para toda la familia
+
+`mycamisalive start` sirve una página privada en la wifi de tu casa para móviles, tabletas y portátiles — sin instalar ninguna app. Empareja cada dispositivo una vez con un código QR para ver la imagen en directo, qué hace la mascota, el resumen del día, los juegos, los interruptores de privacidad de cada persona y una rutina semanal. El dueño lo ve todo; el resto de la familia ve Inicio, Hoy, Jugar y sus propios ajustes.
+
+| Modo | Qué hace la cámara |
+| --- | --- |
+| **Compañía** | Personalidad completa: se gira hacia quien la llama, conversa, sigue caras, juega y reacciona a la habitación. |
+| **Silencio** | Se mantiene tranquila y quieta; solo responde cuando alguien la llama por su nombre (requiere reconocimiento de voz local). |
+| **Guardián** | Vigila la casa en silencio, anota sucesos relevantes y envía alertas breves de texto si las activas — sin charla ociosa. |
+| **Privacidad** | Deja de escuchar y mirar, agacha la cabeza y tapa el objetivo en las cámaras Tapo compatibles. |
+
+<p align="center">
+  <img src="docs/images/panel-routine.jpg" alt="Pantalla Rutina de MyCamIsAlive con el horario semanal por colores para Compañía, Guardián y Silencio y el modo fuera unos días" width="680" />
+  <br/>
+  <sub><i>Configura tu rutina semanal una vez, cambia de modo a mano en un toque o activa «Me voy unos días» antes de un viaje.</i></sub>
+</p>
+
+### Conoce a su gente — siempre bajo sus reglas
+
+Cada persona se registra por sí misma antes de que MyCamIsAlive la reconozca. Cualquiera puede ver y borrar lo que recuerda sobre ella, y desactivar el reconocimiento facial, el seguimiento o el aprendizaje por persona, por lugar o para todos. La cara o la voz de un desconocido se compara en local y se descarta, sin enlazar visitas. Lo que se dice en un lugar se queda en ese lugar, y un PIN del dueño protege los ajustes sensibles del panel y mirar otras habitaciones o lugares.
+
+<p align="center">
+  <img src="docs/images/panel-family.jpg" alt="Pantalla Familia de MyCamIsAlive con interruptores por persona para Reconocerme, Recordar cosas sobre mí y Seguirme con la mirada" width="660" />
+  <br/>
+  <sub><i>Interruptores de consentimiento por persona, acceso directo para ver o borrar recuerdos y cero retención para invitados.</i></sub>
+</p>
+
+### Varias cámaras, una casa — y abierto a tu propia IA
+
+Varias cámaras de un mismo lugar funcionan juntas como una sola mascota cuya conversación te sigue de una habitación a otra. ¿Quieres un cuerpo de escritorio con más nitidez? Conecta una **DJI Osmo Pocket 3 por USB** como webcam y micrófono junto con un altavoz Tapo. Y si te gusta trastear, MyCamIsAlive incluye la CLI completa y un servidor MCP para que **Claude Code, Codex, Claude Desktop o Grok Build** usen la cámara directamente como cuerpo.
+
+---
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    cameras["Cámara(s) de casa<br/>Tapo C210 / C200<br/>(o Pocket 3 USB + altavoz Tapo)"] <-->|"vídeo, micro, altavoz,<br/>giro e inclinación (LAN)"| computer["Tu ordenador en casa<br/>MyCamIsAlive + Opticnerve<br/>(visión, STT, memoria, panel)"]
+    phones["Móviles y tabletas de casa<br/>Panel de casa (HTTPS LAN)"] <-->|"modos, diario,<br/>juegos, privacidad"| computer
+    computer <-->|"voz / mente / MCP<br/>(tus cuentas o local)"| ai["La IA que elijas<br/>Gemini Live, ElevenLabs/Claude,<br/>GPT, xAI, Ollama"]
+```
+
+La cámara es el cuerpo; tu ordenador ejecuta en local los sentidos, el reconocimiento facial, la transcripción de voz, la memoria, el mapa de la casa y el panel; el modelo de IA que elijas es el cerebro. Puedes cambiar de proveedor de voz o de visión sin tocar tus cámaras, tu memoria ni tu configuración.
+
+---
+
+## Elige tus cerebros
+
+| Función | En la nube (con tu propia cuenta) | En local en tu equipo |
+| --- | --- | --- |
+| **Voz en tiempo real** | Gemini Live (`gemini-4-live`, `gemini-live-1`, `gemini-live-duplex-1`), ElevenLabs Agents (Claude, GPT, Gemini…), OpenAI Realtime / GPT-Live, xAI | El modo mascota, casi 30 gestos y la voz procedural no necesitan IA |
+| **Mente interior (Guardián)** | Tu plan de ChatGPT (`chatgpt login`), OpenAI, Anthropic, Gemini | Modelos de visión en Ollama |
+| **Oído y control de eco** | ElevenLabs, OpenAI, Deepgram | Whisper (CPU o GPU NVIDIA) + limpieza opcional `aec-nvidia` en Windows con RTX |
+| **Visión, caras y memoria** | — | Siempre en local: movimiento, caras YuNet, reconocimiento ArcFace, memoria SQLite y mapa de la casa |
+
+Consulta [Cerebros](docs/brains.md), [Oído](docs/hearing.md) (en inglés) y las [opciones de voz Gemini](docs/getting-started.md#gemini-voice-and-optional-observations) para ver capacidades y configuración de cada modelo.
+
+---
+
+## Tu privacidad y notas honestas
+
+- **Prioridad local no significa sin conexión.** Las plantillas de caras, los recuerdos y el mapa de la casa se quedan en tu ordenador, pero los proveedores de voz y de IA que actives reciben el audio, las imágenes solicitadas y las instrucciones que necesitan para trabajar.
+- **Personas de paso.** Las caras y voces desconocidas se comparan en local y se descartan sin relacionar visitas. Las panorámicas de la casa (activas por defecto con `--mind chatgpt`; desactívalas con `--no-house-scan`) y los clips de sonido opcionales (`--keep-sounds`) pueden incluir a otras personas presentes — revisa la [guía del hogar](docs/home-guide.es.md).
+- **Mantenlo todo en tu red local.** Nunca expongas a internet RTSP, ONVIF, go2rtc, servidores de voz, Ollama ni el panel de casa (puerto 8470). Las contraseñas y claves de API se piden sin mostrarlas y viven fuera del repositorio.
+- **Estado real de validación.** Los flujos base de cámara, audio y voz en directo en Tapo C210/C200 están probados en hardware real. El panel de casa, los juegos, la receta de Docker y las combinaciones más nuevas con Gemini Live 1 y Duplex 1 cuentan por ahora con pruebas offline o sintéticas y tienen pendientes las pruebas atendidas con cámara real. En ensayos sintéticos con cámara simulada, Duplex omitió a veces la acción solicitada: comprueba el estado real de la cámara antes de fiarte de una respuesta hablada. Más detalle en [primeros pasos](docs/getting-started.md#gemini-voice-and-optional-observations).
+
+---
+
+## Empieza
+
+### Qué necesitas
+
+- Una **TP-Link Tapo C210 o C200** (los modelos probados) con una **Cuenta de la cámara** creada en la app Tapo (*Settings → Advanced Settings → Camera Account*; en algunos firmwares también *Third-Party Compatibility*). Otras cámaras ONVIF motorizadas pueden mirar y moverse, pero hablar por el altavoz de la cámara solo funciona con cámaras Tapo.
+- Un ordenador o servidor doméstico en la red local de la cámara con **Python 3.11+**, [uv](https://docs.astral.sh/uv/) y **ffmpeg 5.1+** (también se incluyen Dockerfile y `compose.yaml`).
+- La contraseña de tu cuenta TP-Link si quieres que MyCamIsAlive hable por el altavoz de la cámara.
+- Opcional: tu propia cuenta en un proveedor de voz o visión compatible (Gemini, ElevenLabs Agents, OpenAI, xAI) o Ollama en local. Pagas directamente a tus proveedores.
+
+### Instálalo y despiértalo
+
+Instala la versión 0.1.0 desde GitHub, sigue el asistente y despierta tu cámara:
 
 ```bash
 uv tool install "mycamisalive @ https://github.com/jordicor/mycamisalive/archive/refs/tags/v0.1.0.zip"
-mycamisalive setup          # guided: camera, language, persona and pet name
-mycamisalive setup --hearing
-mycamisalive secrets set GEMINI_API_KEY
-mycamisalive doctor --live  # every check, with a fix for anything missing
+mycamisalive setup                       # asistente: cámara, idioma, personalidad y nombre
+mycamisalive setup --hearing             # reconocimiento de voz local (Whisper)
+mycamisalive secrets set GEMINI_API_KEY  # entrada oculta, guardada fuera del repo
+mycamisalive doctor --live               # revisa cada pieza e indica cómo arreglar lo que falte
 mycamisalive go2rtc install
 mycamisalive go2rtc start
-mycamisalive models fetch face-yunet  # required for the default face-aware live mode
+mycamisalive models fetch face-yunet     # detector local de caras para el modo vivo por defecto
 mycamisalive start --provider gemini
 ```
 
-`setup` y `secrets set` piden contraseñas y claves sin mostrarlas. Nunca las pegues en un chat ni en el código.
+¿Prefieres Docker? La [guía de primeros pasos](docs/getting-started.md#docker-compose) incluye el despliegue completo con Docker Compose.
 
-Después, empareja tu móvil con el panel de casa: `mycamisalive panel pair --owner TU_NOMBRE` muestra un código QR y una dirección de la red de tu casa. La primera visita desde cada dispositivo avisa de que la conexión no es privada, porque el panel crea su propio certificado; continúa a la dirección indicada.
+### Empareja tu móvil con el panel de casa
+
+Con `mycamisalive start` en marcha, empareja el móvil del dueño desde tu ordenador:
+
+```bash
+mycamisalive panel pair --owner TU_NOMBRE
+```
+
+Muestra un enlace HTTPS de tu red local, un código de un solo uso y un código QR. Como el panel crea su propio certificado local, el navegador avisa en la primera visita; continúa a la dirección indicada. A partir de ahí, el panel de casa cubre los modos diarios, rutinas, juegos y permisos de la familia.
+
+---
 
 ## Documentación
 
-- [Primeros pasos](docs/getting-started.md): instalación, Docker, cámara y proveedores.
+- [Primeros pasos](docs/getting-started.md): instalación, Docker Compose, emparejamiento del panel y opciones de Gemini Live (en inglés).
 - [Guía del hogar](docs/home-guide.es.md) ([in English](docs/home-guide.md)): el manual completo para convivir con MyCamIsAlive.
+- [Hardware](docs/hardware.md): cámaras probadas, altavoces y notas de firmware (en inglés).
+- [Cerebros](docs/brains.md) y [Oído](docs/hearing.md): proveedores de voz, modelos locales, palabras de activación y control de eco (en inglés).
+- [Personalización](docs/customizing.md): personalidades, gestos, comportamientos y sonidos (en inglés).
 
-MyCamIsAlive es un pequeño paquete de Python fijado a Opticnerve v0.3.0. [Opticnerve](https://github.com/jordicor/opticnerve) es el motor abierto que conecta los ojos de una cámara con cerebros de IA. [Jibwing](https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators) usa el mismo motor como compañero de rodaje. Un producto es un enfoque, no un muro de pago: todas las capacidades del hogar siguen disponibles en cualquier cámara compatible.
+MyCamIsAlive es un pequeño paquete de Python fijado a Opticnerve v0.3.0. [Opticnerve](https://github.com/jordicor/opticnerve) es el motor abierto que conecta los ojos de una cámara con cerebros de IA, y [Jibwing](https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators) usa el mismo motor como operador de cámara con IA para creadores en solitario. Un producto es un enfoque, no un muro de pago: nada del motor queda bloqueado.
+
+---
 
 ## Licencia y contribuciones
 
-MIT. Los modelos y las dependencias de terceros pueden tener sus propias licencias, enlazadas desde la documentación técnica. MyCamIsAlive es un proyecto independiente, sin relación con TP-Link.
+MIT. Los modelos descargados y las dependencias de terceros mantienen sus propias licencias: YuNet es MIT, y el modelo opcional de reconocimiento ArcFace `buffalo_l` solo admite uso no comercial (consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). MyCamIsAlive es un proyecto independiente, sin relación con TP-Link ni con DJI y sin su respaldo.
 
 Los errores, las ideas y las historias de hogares reales son bienvenidos en [issues](https://github.com/jordicor/mycamisalive/issues), igual que los pull requests.
 
+---
+
 ## Quién está detrás
 
-**Un laboratorio de OjoCentauri.** OjoCentauri es la división de IA de Acerting Art Inc., con sede en Florida. MyCamIsAlive es obra de [Jordi Cor](https://jordicor.com), el creador que hay detrás de Acerting Art. Además, fue consultor YouTube Certified y trabajó con más de 30 canales, entre ellos el del FC Barcelona. MyCamIsAlive y Jibwing nacen de una misma idea: una sola mente de IA que puede vivir en muchos cuerpos de cámara.
+**Un laboratorio de OjoCentauri.** OjoCentauri es la división de IA de Acerting Art Inc., con sede en Florida. MyCamIsAlive es obra de [Jordi Cor](https://jordicor.com), el creador detrás de Acerting Art en YouTube (más de 433.000 suscriptores y más de 318 millones de visualizaciones) y ex consultor YouTube Certified que trabajó con más de 30 canales, entre ellos el del FC Barcelona. MyCamIsAlive y Jibwing nacen de una misma idea: una sola mente de IA que puede vivir en muchos cuerpos de cámara.
 
 Sigue el desarrollo y la primera demo real: [YouTube](https://youtube.com/@JordiCor) · [LinkedIn](https://www.linkedin.com/in/jordicor/) · [X](https://x.com/jordicor)
 
