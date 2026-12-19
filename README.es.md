@@ -46,7 +46,7 @@ Pregunta <i>«¿Ha pasado algo hoy?»</i> y te repasa lo que notó: un ruido fue
 
 Mira hacia la cámara o llámala por su nombre (Mochi por defecto, o el nombre que tú elijas). Busca tu cara, gira hacia ti y habla por el propio altavoz de la cámara con el modelo de voz en tiempo real que elijas: turnos rápidos, más de 70 idiomas con razonamiento opcional o conversación continua dúplex que sigue escuchando mientras habla. Casi 30 gestos de cabeza, emociones y sonidos procedurales le dan lenguaje corporal más allá de las palabras, y las conversaciones largas siguen más allá del límite de sesión de cada proveedor.
 
-Con `--proactive-vision` en los modelos compatibles de Gemini Live, también puede ir mirando la habitación durante una conversación abierta (hasta una imagen por segundo) y hacer un comentario breve cuando cambia algo relevante, pausándose en cuanto desactivas el envío de imágenes.
+Con `--proactive-vision` en los modelos compatibles de Gemini Live o con OpenAI GPT-Live 1.2 por WebRTC, también puede ir mirando la habitación durante una conversación abierta (hasta un fotograma por segundo) y hacer un comentario breve cuando cambia algo relevante, pausándose en cuanto desactivas el envío de imágenes.
 
 ### Juega — incluso sin ninguna IA
 
@@ -118,7 +118,7 @@ La cámara es el cuerpo; tu ordenador ejecuta en local los sentidos, el reconoci
 
 | Función | En la nube (con tu propia cuenta) | En local en tu equipo |
 | --- | --- | --- |
-| **Voz en tiempo real** | Gemini Live (`gemini-4-live`, `gemini-live-1`, `gemini-live-duplex-1`), ElevenLabs Agents (Claude, GPT, Gemini…), OpenAI Realtime / GPT-Live, xAI | El modo mascota, casi 30 gestos y la voz procedural no necesitan IA |
+| **Voz en tiempo real** | Gemini Live (`gemini-4-live`, `gemini-live-1`, `gemini-live-duplex-1`), OpenAI GPT-Live (`gpt-live-1.2`, `gpt-live-1.1`), ElevenLabs Agents (Claude, GPT, Gemini…), OpenAI Realtime, xAI | El modo mascota, casi 30 gestos y la voz procedural no necesitan IA |
 | **Mente interior (Guardián)** | Tu plan de ChatGPT (`chatgpt login`), OpenAI, Anthropic, Gemini | Modelos de visión en Ollama |
 | **Oído y control de eco** | ElevenLabs, OpenAI, Deepgram | Whisper (CPU o GPU NVIDIA) + limpieza opcional `aec-nvidia` en Windows con RTX |
 | **Visión, caras y memoria** | — | Siempre en local: movimiento, caras YuNet, reconocimiento ArcFace, memoria SQLite y mapa de la casa |
@@ -132,7 +132,7 @@ Consulta [Cerebros](docs/brains.md), [Oído](docs/hearing.md) (en inglés) y las
 - **Prioridad local no significa sin conexión.** Las plantillas de caras, los recuerdos y el mapa de la casa se quedan en tu ordenador, pero los proveedores de voz y de IA que actives reciben el audio, las imágenes solicitadas y las instrucciones que necesitan para trabajar.
 - **Personas de paso.** Las caras y voces desconocidas se comparan en local y se descartan sin relacionar visitas. Las panorámicas de la casa (activas por defecto con `--mind chatgpt`; desactívalas con `--no-house-scan`) y los clips de sonido opcionales (`--keep-sounds`) pueden incluir a otras personas presentes — revisa la [guía del hogar](docs/home-guide.es.md).
 - **Mantenlo todo en tu red local.** Nunca expongas a internet RTSP, ONVIF, go2rtc, servidores de voz, Ollama ni el panel de casa (puerto 8470). Las contraseñas y claves de API se piden sin mostrarlas y viven fuera del repositorio.
-- **Estado real de validación.** Los flujos base de cámara, audio y voz en directo en Tapo C210/C200 están probados en hardware real. El panel de casa, los juegos, la receta de Docker y las combinaciones más nuevas con Gemini Live 1 y Duplex 1 cuentan por ahora con pruebas offline o sintéticas y tienen pendientes las pruebas atendidas con cámara real. En ensayos sintéticos con cámara simulada, Duplex omitió a veces la acción solicitada: comprueba el estado real de la cámara antes de fiarte de una respuesta hablada. Más detalle en [primeros pasos](docs/getting-started.md#gemini-voice-and-optional-observations).
+- **Estado real de validación.** Los flujos base de cámara, audio y voz en directo en Tapo C210/C200 están probados en hardware real. El panel de casa, los juegos, la receta de Docker y las combinaciones más nuevas con Gemini Live 1, Duplex 1 y GPT-Live 1.2 por WebRTC / `aec-nvidia` cuentan por ahora con pruebas offline o sintéticas y tienen pendientes las pruebas atendidas con cámara real. En ensayos sintéticos con cámara simulada, Duplex omitió a veces la acción solicitada: comprueba el estado real de la cámara antes de fiarte de una respuesta hablada. Más detalle en [primeros pasos](docs/getting-started.md#gemini-voice-and-optional-observations).
 
 ---
 

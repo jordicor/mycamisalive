@@ -46,7 +46,7 @@ Ask <i>“Anything happen today?”</i> and it walks you through what it noticed
 
 Look toward the camera or call it by name (Mochi by default, or any name you pick). It looks for your face, turns toward you and talks through the camera's own speaker using the realtime voice model you choose — fast turns, 70+ languages with optional reasoning, or continuous full-duplex conversation that keeps listening while it speaks. Nearly 30 head gestures, emotions and procedural creature sounds give it body language beyond words, and long conversations continue past each provider's session limit.
 
-With `--proactive-vision` on supported Gemini Live models, it can also glance at the room during an open conversation (up to one image per second) and offer a brief remark when something changes, pausing whenever you turn image sharing off.
+With `--proactive-vision` on supported Gemini Live models or OpenAI GPT-Live 1.2 over WebRTC, it can also glance at the room during an open conversation (up to one frame per second) and offer a brief remark when something changes, pausing whenever you turn image sharing off.
 
 ### It plays — even with no AI at all
 
@@ -118,7 +118,7 @@ The camera is the body; your home computer runs the local senses, face recogniti
 
 | Role | Cloud (your own account) | Local on your machine |
 | --- | --- | --- |
-| **Realtime voice** | Gemini Live (`gemini-4-live`, `gemini-live-1`, `gemini-live-duplex-1`), ElevenLabs Agents (Claude, GPT, Gemini…), OpenAI Realtime / GPT-Live, xAI | Pet behaviors, ~30 gestures and procedural voice need no AI at all |
+| **Realtime voice** | Gemini Live (`gemini-4-live`, `gemini-live-1`, `gemini-live-duplex-1`), OpenAI GPT-Live (`gpt-live-1.2`, `gpt-live-1.1`), ElevenLabs Agents (Claude, GPT, Gemini…), OpenAI Realtime, xAI | Pet behaviors, ~30 gestures and procedural voice need no AI at all |
 | **Inner mind (Guardian)** | Your ChatGPT plan (`chatgpt login`), OpenAI, Anthropic, Gemini | Ollama vision models |
 | **Hearing & echo control** | ElevenLabs, OpenAI, Deepgram | Whisper (CPU or NVIDIA GPU) + optional `aec-nvidia` echo/noise cleanup on Windows RTX |
 | **Vision, faces & memory** | — | Always local: motion, YuNet faces, ArcFace recognition, SQLite memory & house map |
@@ -132,7 +132,7 @@ See [Brains](docs/brains.md), [Hearing](docs/hearing.md) and [Gemini voice optio
 - **Local-first does not mean offline.** Face templates, memories and the house map stay on your computer, but the voice and mind providers you turn on receive the audio, requested images and prompts they need for their work.
 - **Bystander awareness.** Unknown faces and voices are compared locally and dropped without linking visits. House panoramas (enabled by default with `--mind chatgpt`; turn off with `--no-house-scan`) and optional saved sound clips (`--keep-sounds`) can include people in view or nearby — see the [home guide](docs/home-guide.md).
 - **Keep everything on your LAN.** Never expose RTSP, ONVIF, go2rtc, speech servers, Ollama or the home panel (port 8470) to the internet. Passwords and API keys are entered with hidden input and kept outside the repository.
-- **Honest validation status.** Core Tapo C210/C200 camera, audio and live voice paths have been tested on real hardware. The home panel, games, Docker recipe and newer Gemini Live 1 / Duplex 1 combinations have offline or synthetic validation so far and still await attended real-camera trials. In synthetic camera trials, Duplex sometimes skipped a requested camera action — check actual camera state before relying on a spoken reply. Details live in [getting started](docs/getting-started.md#gemini-voice-and-optional-observations).
+- **Honest validation status.** Core Tapo C210/C200 camera, audio and live voice paths have been tested on real hardware. The home panel, games, Docker recipe and newer Gemini Live 1 / Duplex 1 and GPT-Live 1.2 WebRTC / `aec-nvidia` combinations have offline or synthetic validation so far and still await attended real-camera trials. In synthetic camera trials, Duplex sometimes skipped a requested camera action — check actual camera state before relying on a spoken reply. Details live in [getting started](docs/getting-started.md#gemini-voice-and-optional-observations).
 
 ---
 

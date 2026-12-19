@@ -58,6 +58,7 @@ All existing tools remain available, including `game`, `house`, `pet`, `realtime
 `mcp-config`, presets and multiple-camera places. Use `mycamisalive COMMAND --help` and the
 [complete home guide](home-guide.md). Advanced extras include `mycamisalive[native]` for
 supported Tapo controls, `mycamisalive[chatgpt]` for the existing plan-backed integration,
+`mycamisalive[webrtc]` for GPT-Live WebRTC audio and live video,
 and `mycamisalive[audio-processing]` for the optional processing chain; its NVIDIA component
 requires its own installed SDK. These are dependency choices, not paid feature tiers.
 
@@ -113,25 +114,40 @@ out of the room audio.
 Duplex keeps listening during its replies, controls interruptions and rejects
 `--no-barge-in`. The C210/C200 uses the camera speaker. A Pocket 3 in USB webcam
 mode uses its own microphone and a separate Tapo speaker. Windows systems with the
-required RTX hardware and SDK can use `--audio-processing aec-nvidia`. Otherwise
-isolate the microphone from the speaker to avoid echo. Switching models keeps the
-saved audio settings.
+required RTX hardware and SDK can use `--audio-processing aec-nvidia` with Gemini
+(16 kHz) or OpenAI GPT-Live (`openai-live`, 8/16/24 kHz resampled around AEC3 + NVIDIA
+denoiser). Otherwise isolate the microphone from the speaker to avoid echo. Switching
+models keeps the saved audio settings.
 
-Add `--vision on-demand --proactive-vision` to let Gemini offer observations
-from up to one current-camera image per second during an open conversation.
+For OpenAI's full-duplex voice (`gpt-live-1.2` by default; `gpt-live-1.1` remains
+available via `--model`), configure `OPENAI_API_KEY` (`mycamisalive secrets set OPENAI_API_KEY`).
+Add `--speech-eagerness low|medium|high` to adjust how readily it replies during pauses.
+With the `webrtc` extra installed in the same environment (`mycamisalive[webrtc]` with
+`uv tool install`, or `uv sync --inexact --extra webrtc` from a source checkout),
+`--transport webrtc --proactive-vision` shares live H.264 video directly with `gpt-live-1.2`
+while keeping backend tools, privacy and owner-PIN checks:
+
+```sh
+mycamisalive start --provider openai-live --transport webrtc --proactive-vision
+```
+
+Add `--vision on-demand --proactive-vision` to let compatible Gemini Live models — or
+`openai-live` `gpt-live-1.2` over `--transport webrtc` — offer observations
+from up to one current-camera frame per second during an open conversation.
 This option requires image sharing and is incompatible with `--mute` and
 `--discreet`. It leaves Guardian and other cameras alone. Sharing pauses during
-tool work, replies to requested pictures and PIN prompts. Duplex can keep observing
-while speaking. Turn off image sharing to pause observations. Silence alone does
-not end an active observation session. Session and daily limits still apply.
-Periodic images and extra replies can increase costs.
+tool work, replies to requested pictures (on Gemini Live) and PIN prompts. Both Duplex and
+GPT-Live 1.2 (WebRTC) can keep observing while speaking. Turn off image sharing to pause
+observations. Silence alone does not end an active observation session. Session and daily
+limits still apply. Periodic images, live video and extra replies can increase costs.
 
 **Check the camera state before relying on a spoken answer.** In three synthetic
 Duplex camera trials, the model skipped the requested action. The provider accepted
 an initial image, but the trials did not confirm an opening greeting or a requested
-camera result followed by its image. Live 1 and Duplex audio tests used synthetic
-speech. Camera acoustics and physical recording behavior still need device trials.
-The C210 trial with Gemini 4 Live is also pending.
+camera result followed by its image. Live 1, Duplex and GPT-Live 1.2 WebSocket/WebRTC
+video probes used synthetic inputs. Camera acoustics (including GPT-Live + `aec-nvidia`)
+and physical recording behavior still need device trials. The C210 trial with Gemini 4 Live
+is also pending.
 
 ## Docker Compose
 
